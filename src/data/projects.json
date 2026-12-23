@@ -4,7 +4,10 @@
       "title": "quill",
       "href": "https://github.com/Manraj-Singh18/quill",
       "summary": "A tiny static site generator with content collections, used to power this very site. Focused on zero-config builds and sub-second incremental rebuilds.",
-      "tags": ["Rust", "CLI"],
+      "tags": [
+        "Rust",
+        "CLI"
+      ],
       "status": "ongoing",
       "featured": true
     },
@@ -12,7 +15,10 @@
       "title": "raft-lite",
       "href": "https://github.com/Manraj-Singh18/raft-lite",
       "summary": "An educational Raft consensus implementation with a pluggable transport, built to understand leader election, log replication and snapshotting from first principles.",
-      "tags": ["Go", "Distributed Systems"],
+      "tags": [
+        "Go",
+        "Distributed Systems"
+      ],
       "status": "completed",
       "featured": true
     },
@@ -20,7 +26,10 @@
       "title": "packetcat",
       "href": "https://github.com/Manraj-Singh18/packetcat",
       "summary": "A TUI packet inspector for lab networks — live capture, protocol dissectors and BPF filtering without leaving the terminal.",
-      "tags": ["Rust", "Networking"],
+      "tags": [
+        "Rust",
+        "Networking"
+      ],
       "status": "ongoing",
       "featured": true
     },
@@ -28,7 +37,10 @@
       "title": "kvstore",
       "href": "https://github.com/Manraj-Singh18/kvstore",
       "summary": "An LSM-tree key-value store with WAL, memtable flushes and bloom filters. Written as a deep dive into how storage engines actually work.",
-      "tags": ["C++", "Databases"],
+      "tags": [
+        "C++",
+        "Databases"
+      ],
       "status": "completed",
       "featured": false
     },
@@ -36,16 +48,11 @@
       "title": "grid-scheduler",
       "href": "https://github.com/Manraj-Singh18/grid-scheduler",
       "summary": "A lab-cluster job scheduler with fair-share queuing and backfilling, scraped from real usage at the campus computing grid.",
-      "tags": ["Python", "Infrastructure"],
+      "tags": [
+        "Python",
+        "Infrastructure"
+      ],
       "status": "completed",
-      "featured": false
-    },
-    {
-      "title": "dnsbench",
-      "href": "https://github.com/Manraj-Singh18/dnsbench",
-      "summary": "A DNS resolution benchmarking harness that measures tail latency across resolvers, with per-record-type breakdowns and flamegraph output.",
-      "tags": ["Go", "Networking"],
-      "status": "ongoing",
       "featured": false
     }
   ]
