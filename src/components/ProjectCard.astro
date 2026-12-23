@@ -1,0 +1,29 @@
+---
+const { project, showStatus = true } = Astro.props;
+---
+
+<article class="card project-card">
+  <h3 class="card-title">
+    <a href={project.href} target="_blank" rel="noopener">{project.title}</a>
+  </h3>
+  <p class="card-summary">{project.summary}</p>
+  <div class="card-tags">
+    {project.tags.map((tag) => <span class="chip">{tag}</span>)}
+  </div>
+  {showStatus && project.status && (
+    <span class:list={['status-badge', { completed: project.status === 'completed' }]}>
+      {project.status}
+    </span>
+  )}
+</article>
+
+<style>
+  .project-card {
+    position: relative;
+  }
+  .status-badge {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+  }
+</style>
