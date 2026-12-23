@@ -1,11 +1,15 @@
 ---
-title: 'Static Site Commands I Actually Use'
-description: 'The small set of shell commands and Astro CLI invocations that keep this site building, previewing and deploying without ceremony.'
+title: "Static Site Commands I Actually "
+description: >-
+  The small set of shell commands and Astro CLI invocations that keep this site
+  building, previewing and deploying without ceremony.
 pubDate: 2026-11-18
-tags: ['Astro', 'CLI', 'Tooling']
-category: 'Tooling'
+category: Tooling
+tags:
+  - Astro
+  - CLI
+  - Tooling
 ---
-
 Every static site ends up with a handful of commands typed hundreds of times. Mine is no different, but the set is smaller than you'd expect. This post is a cheat sheet for future me, written down because muscle memory is a terrible storage medium.
 
 ## The daily three
