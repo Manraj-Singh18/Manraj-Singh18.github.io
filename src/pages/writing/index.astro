@@ -1,0 +1,309 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { writingCategories } from '../../data/site.js';
+
+const posts = (await getCollection('writing')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+
+const fmtDate = (d) =>
+  d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+---
+
+<BaseLayout title="Writing — Manraj Singh" path="/writing/">
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">// notes & deep dives</p>
+      <h1>Writing</h1>
+      <p class="muted writing-desc">
+        Notes from building things — systems programming, networking, distributed systems and
+        the tooling in between. Filter by category, tag, or search.
+      </p>
+
+      <div class="writing-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-block">
+            <h3 class="sidebar-title">Archive</h3>
+            <ul class="archive-list">
+              {
+                posts.slice(0, 6).map((p) => (
+                  <li>
+                    <a href={`/writing/${p.id}/`} class="archive-link">
+                      {p.data.title}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="sidebar-block">
+            <h3 class="sidebar-title">Categories</h3>
+            <div class="filter-row" id="category-filters">
+              {
+                writingCategories.map((cat) => (
+                  <button
+                    class:list={['filter-btn', { active: cat === 'All' }]}
+                    data-category={cat}
+                  >
+                    {cat}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <h3 class="sidebar-title">Tags</h3>
+            <div class="filter-row" id="tag-filters">
+              {allTags.map((tag) => <button class="filter-btn" data-tag={tag}>{tag}</button>)}
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main list -->
+        <div class="post-list-wrap">
+          <input
+            type="search"
+            id="search"
+            class="search-input"
+            placeholder="Search posts…"
+            aria-label="Search posts"
+          />
+          <div id="post-list">
+            {
+              posts.map((p) => (
+                <article
+                  class="post-item"
+                  data-category={p.data.category}
+                  data-tags={p.data.tags.join(',')}
+                  data-title={p.data.title.toLowerCase()}
+                  data-desc={p.data.description.toLowerCase()}
+                >
+                  <span class="post-date muted">{fmtDate(p.data.pubDate)}</span>
+                  <div class="post-main">
+                    <h2 class="post-title">
+                      <a href={`/writing/${p.id}/`}>{p.data.title}</a>
+                    </h2>
+                    <p class="post-desc muted">{p.data.description}</p>
+                  </div>
+                  <div class="post-tags">
+                    {p.data.tags.map((tag) => (
+                      <span class="chip">{tag}</span>
+                    ))}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+          <p id="empty-state" class="empty-state muted" hidden>
+            No posts match those filters — try clearing the search or picking another category.
+          </p>
+          <p class="empty-state muted">
+            More essays are in the works; the drafts folder never sleeps.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const search = document.getElementById('search') as HTMLInputElement;
+  const list = document.getElementById('post-list')!;
+  const empty = document.getElementById('empty-state')!;
+  const items = Array.from(list.querySelectorAll<HTMLElement>('.post-item'));
+
+  let activeCategory = 'All';
+  let activeTag: string | null = null;
+
+  function apply() {
+    const q = (search?.value ?? '').toLowerCase().trim();
+    let visible = 0;
+    for (const item of items) {
+      const cat = item.dataset.category ?? '';
+      const tags = (item.dataset.tags ?? '').split(',');
+      const hay = `${item.dataset.title} ${item.dataset.desc}`;
+      const show =
+        (activeCategory === 'All' || cat === activeCategory) &&
+        (!activeTag || tags.includes(activeTag)) &&
+        (!q || hay.includes(q));
+      item.style.display = show ? '' : 'none';
+      if (show) visible++;
+    }
+    empty.hidden = visible !== 0;
+  }
+
+  document
+    .querySelectorAll<HTMLButtonElement>('#category-filters .filter-btn')
+    .forEach((btn) =>
+      btn.addEventListener('click', () => {
+        document
+          .querySelectorAll('#category-filters .filter-btn')
+          .forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.category ?? 'All';
+        apply();
+      })
+    );
+
+  document
+    .querySelectorAll<HTMLButtonElement>('#tag-filters .filter-btn')
+    .forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset.tag ?? null;
+        const wasActive = btn.classList.contains('active');
+        document
+          .querySelectorAll('#tag-filters .filter-btn')
+          .forEach((b) => b.classList.remove('active'));
+        if (wasActive) {
+          activeTag = null;
+        } else {
+          btn.classList.add('active');
+          activeTag = tag;
+        }
+        apply();
+      })
+    );
+
+  search?.addEventListener('input', apply);
+</script>
+
+<style>
+  .writing-desc {
+    max-width: 680px;
+  }
+  .writing-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+    align-items: start;
+  }
+
+  .sidebar {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    padding: 1.25rem;
+    position: sticky;
+    top: 96px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+  .sidebar-block {
+    margin-bottom: 1.5rem;
+  }
+  .sidebar-block:last-child {
+    margin-bottom: 0;
+  }
+  .sidebar-title {
+    font-size: 0.9375rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .archive-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .archive-link {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    display: block;
+    padding: 0.3rem 0;
+  }
+  .archive-link:hover {
+    color: var(--accent);
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .post-list-wrap {
+    min-width: 0;
+  }
+  .search-input {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    padding: 0.6rem 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .search-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .post-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.25rem;
+    align-items: start;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .post-date {
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    padding-top: 0.3rem;
+  }
+  .post-title {
+    font-size: 1.125rem;
+    margin-bottom: 0.35rem;
+  }
+  .post-title a {
+    color: var(--text);
+  }
+  .post-title a:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .post-desc {
+    font-size: 0.9375rem;
+    margin-bottom: 0;
+  }
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: flex-end;
+  }
+  .post-tags .chip {
+    font-size: 0.75rem;
+  }
+  .empty-state {
+    font-size: 0.9375rem;
+    padding: 1.5rem 0;
+  }
+
+  @media (max-width: 768px) {
+    .writing-layout {
+      grid-template-columns: 1fr;
+    }
+    .sidebar {
+      position: static;
+      max-height: none;
+    }
+    .post-item {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .post-tags {
+      justify-content: flex-start;
+    }
+  }
+</style>
