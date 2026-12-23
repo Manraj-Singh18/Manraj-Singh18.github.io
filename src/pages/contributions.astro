@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { contributions } from '../data/site.js';
+---
+
+<BaseLayout title="Contributions — Manraj Singh" path="/contributions/">
+  <section class="section page-head">
+    <div class="container">
+      <p class="eyebrow">// where I've contributed</p>
+      <h1>Contributions</h1>
+      <p class="muted page-desc">
+        Professional and community contributions — student-run infrastructure at IRIS,
+        mentoring programmes and open-source work, presented as blocks instead of a flat list.
+      </p>
+    </div>
+  </section>
+
+  <section class="section page-body">
+    <div class="container">
+      <div class="contrib-grid">
+        {
+          contributions.map((c) => (
+            <article class="card contrib-block">
+              <div class="card-top">
+                <img
+                  src={c.logo}
+                  alt={`${c.title} avatar`}
+                  class="card-logo"
+                  width="36"
+                  height="36"
+                  loading="lazy"
+                />
+                <h3 class="card-title contrib-title">
+                  <a href={c.href} target="_blank" rel="noopener">
+                    {c.title}
+                  </a>
+                </h3>
+              </div>
+              <p class="card-summary">{c.description}</p>
+              <div class="card-tags">
+                {c.tags.map((tag) => (
+                  <span class="chip">{tag}</span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-bottom: 1rem;
+  }
+  .page-desc {
+    max-width: 680px;
+    margin-bottom: 0;
+  }
+  .page-body {
+    padding-top: 1.5rem;
+  }
+  .contrib-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .contrib-block {
+    display: flex;
+    flex-direction: column;
+  }
+  .contrib-title {
+    margin-bottom: 0;
+  }
+  .card-summary {
+    flex-grow: 1;
+  }
+  @media (max-width: 900px) {
+    .contrib-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 768px) {
+    .contrib-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

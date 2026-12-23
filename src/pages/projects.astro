@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/site.js';
+---
+
+<BaseLayout title="Projects — Manraj Singh" path="/projects/">
+  <section class="section page-head">
+    <div class="container">
+      <p class="eyebrow">// what I build</p>
+      <h1>Projects</h1>
+      <p class="muted page-desc">
+        A selection of things I've built while studying systems, networking and distributed
+        systems — from consensus implementations to storage engines and networking tools.
+      </p>
+    </div>
+  </section>
+
+  <section class="section page-body">
+    <div class="container">
+      <div class="grid-3">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-bottom: 1rem;
+  }
+  .page-desc {
+    max-width: 680px;
+    margin-bottom: 0;
+  }
+  .page-body {
+    padding-top: 1.5rem;
+  }
+</style>
