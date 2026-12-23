@@ -1,0 +1,49 @@
+# Pages CMS configuration — https://pagescms.org
+# Lets you create and edit the /writing posts in a friendly UI; every save
+# commits straight to this repository (main branch), which redeploys the site.
+# Field names mirror the Zod schema in src/content.config.ts.
+
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: writing
+    label: Writing
+    description: Blog posts shown on /writing (schema mirrors src/content.config.ts).
+    type: collection
+    path: src/content/writing
+    view:
+      fields: [title, category, pubDate]
+      primary: title
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+        description: Summary shown on the writing index, RSS feed and meta tags.
+      - name: pubDate
+        label: Publish date
+        type: date
+        required: true
+      - name: category
+        label: Category
+        type: select
+        default: Systems
+        options:
+          values: [Systems, Networking, Distributed Systems, Tooling]
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        description: e.g. Rust, Go, BPF, Databases — used for filtering on the index.
+      - name: body
+        label: Post
+        type: rich-text
