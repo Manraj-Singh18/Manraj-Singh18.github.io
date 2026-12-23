@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, socials } from '../data/site.js';
+import { site, socials, education, experience } from '../data/site.js';
 ---
 
 <BaseLayout title="About — Manraj Singh" path="/about/">
@@ -10,39 +10,26 @@ import { site, socials } from '../data/site.js';
         <p class="eyebrow">// who I am</p>
         <h1>About</h1>
 
-        <p>
-          I'm {site.name}, a computational data science student at {site.study.replace(' @ ', ' ')} —
-          more precisely, at NITK Surathkal — and a systems developer at IRIS, the student team
-          that builds and runs the institute's digital infrastructure.
-        </p>
-        <p>
-          My interests sit at the intersection of systems and data: how databases store bytes,
-          how packets move across networks, and how distributed systems stay correct when
-          everything else fails. Most of my free time goes into building small tools to
-          understand these systems from first principles — a Raft implementation, an LSM-tree
-          key-value store, a terminal packet inspector.
-        </p>
-        <p>
-          At IRIS I work on backend services and deployment tooling for campus-scale software,
-          which has taught me that reliable systems are mostly about boring things done
-          carefully: caching, health checks, rollouts and good logs.
-        </p>
-        <p>
-          When I'm not in a terminal, I write about what I'm learning on the
-          <a href="/writing/">writing</a> page, and I'm usually {site.status}.
-        </p>
+        {site.about.map((p) => <p>{p}</p>)}
 
         <h2 class="subsection">Education</h2>
         <ul class="about-list">
-          <li>
-            <strong>B.Tech, Computational Data Science</strong> — National Institute of
-            Technology Karnataka, Surathkal
-          </li>
+          {education.map((e) => (
+            <li>
+              <strong>{e.title}</strong> — {e.org}
+              {e.period ? ` (${e.period})` : ''}
+            </li>
+          ))}
         </ul>
 
         <h2 class="subsection">Work</h2>
         <ul class="about-list">
-          <li><strong>Systems Developer</strong> — IRIS, NITK (campus infrastructure & backend)</li>
+          {experience.map((x) => (
+            <li>
+              <strong>{x.role}</strong> — {x.org}
+              {x.detail ? ` (${x.detail})` : ''}
+            </li>
+          ))}
         </ul>
 
         <h2 class="subsection">Find me elsewhere</h2>
@@ -68,7 +55,7 @@ import { site, socials } from '../data/site.js';
             <li><span class="k">Role</span> {site.role}</li>
             <li><span class="k">Study</span> {site.study}</li>
             <li><span class="k">Location</span> {site.location}</li>
-            <li><span class="k">Focus</span> Systems · Networking · Distributed Systems</li>
+            <li><span class="k">Focus</span> {site.focus}</li>
           </ul>
         </div>
       </aside>

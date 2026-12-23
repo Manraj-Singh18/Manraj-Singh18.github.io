@@ -1,7 +1,14 @@
 # Pages CMS configuration — https://pagescms.org
-# Lets you create and edit the /writing posts in a friendly UI; every save
-# commits straight to this repository (main branch), which redeploys the site.
-# Field names mirror the Zod schema in src/content.config.ts.
+# Lets you create and edit every piece of site content in a friendly UI;
+# every save commits straight to this repository (main branch), which
+# redeploys the site via GitHub Pages.
+#
+# Editable content:
+#   - Writing      : blog posts (src/content/writing/*.md)
+#   - Site settings: name, intro, about paragraphs, education, experience,
+#                    socials, interests, writing categories (src/data/site.json)
+#   - Projects     : add / remove / edit project cards (src/data/projects.json)
+#   - Contributions: add / remove / edit contribution cards (src/data/contributions.json)
 
 media:
   input: public/uploads
@@ -47,3 +54,177 @@ content:
       - name: body
         label: Post
         type: rich-text
+
+  - name: settings
+    label: Site settings
+    description: Identity, intro, about page, education, experience and socials.
+    type: file
+    path: src/data/site.json
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: wordmark
+        label: Wordmark
+        type: string
+        required: true
+        description: Text shown in the site header.
+      - name: role
+        label: Role
+        type: string
+      - name: study
+        label: Study
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: status
+        label: Availability status
+        type: string
+        description: e.g. "open to opportunities".
+      - name: intro
+        label: Homepage intro
+        type: text
+        description: Short bio shown in the hero section of the homepage.
+      - name: now
+        label: "Now"
+        type: text
+        description: What you're up to right now — shown in the homepage Now section.
+      - name: focus
+        label: Focus
+        type: string
+        description: Shown in the Quick facts card on the About page.
+      - name: interests
+        label: Interests
+        type: string
+        list: true
+        description: Chips shown in the Interests section of the homepage.
+      - name: socials
+        label: Social links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: href
+            label: URL
+            type: string
+      - name: about
+        label: About paragraphs
+        type: text
+        list: true
+        description: One entry per paragraph on the About page.
+      - name: education
+        label: Education
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Degree / programme
+            type: string
+          - name: org
+            label: Institution
+            type: string
+          - name: period
+            label: Period
+            type: string
+            description: Optional, e.g. "2023 — 2027".
+      - name: experience
+        label: Experience
+        type: object
+        list: true
+        fields:
+          - name: role
+            label: Role
+            type: string
+          - name: org
+            label: Organisation
+            type: string
+          - name: detail
+            label: Detail
+            type: string
+            description: Optional short note, e.g. "campus infrastructure & backend".
+      - name: writingCategories
+        label: Writing categories
+        type: string
+        list: true
+        description: Filter chips on the /writing index. Keep "All" first.
+
+  - name: projects
+    label: Projects
+    description: Project cards on /projects (featured ones also show on the homepage).
+    type: file
+    path: src/data/projects.json
+    fields:
+      - name: projects
+        label: Projects
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: href
+            label: URL
+            type: string
+            required: true
+          - name: summary
+            label: Summary
+            type: text
+            required: true
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+          - name: status
+            label: Status
+            type: select
+            default: ongoing
+            options:
+              values: [ongoing, completed]
+          - name: featured
+            label: Featured
+            type: boolean
+            default: false
+            description: Featured projects appear on the homepage.
+
+  - name: contributions
+    label: Contributions
+    description: Contribution cards on /contributions.
+    type: file
+    path: src/data/contributions.json
+    fields:
+      - name: contributions
+        label: Contributions
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: href
+            label: URL
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+          - name: logo
+            label: Logo path
+            type: string
+            description: Path to a logo in public/, e.g. /logos/iris.svg.
