@@ -17,9 +17,18 @@
     "Infrastructure"
   ],
   "socials": [
-    { "label": "GitHub", "href": "https://github.com/Manraj-Singh18" },
-    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/singh-manraj/" },
-    { "label": "Email", "href": "mailto:manraj_singh18@outlook.com" }
+    {
+      "label": "GitHub",
+      "href": "https://github.com/Manraj-Singh18"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/singh-manraj/"
+    },
+    {
+      "label": "Email",
+      "href": "mailto:manraj_singh18@outlook.com"
+    }
   ],
   "about": [
     "I'm Manraj Singh, a computational data science student at National Institute of Technology Karnataka, Surathkal — and a systems developer at IRIS, the student team that builds and runs the institute's digital infrastructure.",
@@ -30,16 +39,29 @@
   "education": [
     {
       "title": "B.Tech, Computational Data Science",
-      "org": "National Institute of Technology Karnataka, Surathkal",
-      "period": ""
+      "org": "National Institute of Technology Karnataka, Surathkal"
     }
   ],
   "experience": [
     {
       "role": "Systems Developer",
       "org": "IRIS, NITK",
-      "detail": "campus infrastructure & backend"
+      "detail": "Campus infrastructure & backend"
+    },
+    {
+      "role": "Executive Member",
+      "org": "IEEE, NITK"
+    },
+    {
+      "role": "Systems Member",
+      "org": "Web Enthusiasts' Club"
     }
   ],
-  "writingCategories": ["All", "Systems", "Networking", "Distributed Systems", "Tooling"]
+  "writingCategories": [
+    "All",
+    "Systems",
+    "Networking",
+    "Distributed Systems",
+    "Tooling"
+  ]
 }
