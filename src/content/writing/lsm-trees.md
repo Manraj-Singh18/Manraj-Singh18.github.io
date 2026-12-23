@@ -6,7 +6,7 @@ tags: ['Storage', 'Databases', 'C++']
 category: 'Systems'
 ---
 
-Every database tutorial says LSM trees "convert random writes into sequential ones." True, and useless without the rest of the story — because the same design makes reads slower, compaction does real work in the background, and tuning it wrong is how you get 200 ms p99s. I built [kvstore](https://github.com/manraj/kvstore), a small LSM engine in C++, to understand each piece by measuring it.
+Every database tutorial says LSM trees "convert random writes into sequential ones." True, and useless without the rest of the story — because the same design makes reads slower, compaction does real work in the background, and tuning it wrong is how you get 200 ms p99s. I built [kvstore](https://github.com/Manraj-Singh18/kvstore), a small LSM engine in C++, to understand each piece by measuring it.
 
 ## The write path
 

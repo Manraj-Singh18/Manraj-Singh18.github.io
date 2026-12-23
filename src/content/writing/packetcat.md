@@ -6,7 +6,7 @@ tags: ['Rust', 'Networking', 'BPF']
 category: 'Networking'
 ---
 
-Wireshark is excellent and I still use it. But half my debugging happens over SSH on a lab machine where I just want "what is on this interface right now" in a terminal pane next to my logs. That gap is why I started [packetcat](https://github.com/manraj/packetcat), a Rust TUI for live capture, protocol dissection and BPF filtering.
+Wireshark is excellent and I still use it. But half my debugging happens over SSH on a lab machine where I just want "what is on this interface right now" in a terminal pane next to my logs. That gap is why I started [packetcat](https://github.com/Manraj-Singh18/packetcat), a Rust TUI for live capture, protocol dissection and BPF filtering.
 
 ## Getting packets the hard way
 

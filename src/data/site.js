@@ -1,6 +1,6 @@
 export const site = {
   name: 'Manraj Singh',
-  wordmark: 'manraj.dot.dev',
+  wordmark: 'mxnrj.me',
   role: 'Systems Developer @ IRIS',
   study: 'CDS @ NITK',
   location: 'India',
@@ -11,9 +11,9 @@ export const site = {
 };
 
 export const socials = [
-  { label: 'GitHub', href: 'https://github.com/manraj' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/manraj' },
-  { label: 'Email', href: 'mailto:hello@manraj.dev' },
+  { label: 'GitHub', href: 'https://github.com/Manraj-Singh18' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/singh-manraj/' },
+  { label: 'Email', href: 'mailto:manraj_singh18@outlook.com' },
 ];
 
 export const interests = [
@@ -28,7 +28,7 @@ export const interests = [
 export const projects = [
   {
     title: 'quill',
-    href: 'https://github.com/manraj/quill',
+    href: 'https://github.com/Manraj-Singh18/quill',
     summary:
       'A tiny static site generator with content collections, used to power this very site. Focused on zero-config builds and sub-second incremental rebuilds.',
     tags: ['Rust', 'CLI'],
@@ -37,7 +37,7 @@ export const projects = [
   },
   {
     title: 'raft-lite',
-    href: 'https://github.com/manraj/raft-lite',
+    href: 'https://github.com/Manraj-Singh18/raft-lite',
     summary:
       'An educational Raft consensus implementation with a pluggable transport, built to understand leader election, log replication and snapshotting from first principles.',
     tags: ['Go', 'Distributed Systems'],
@@ -46,7 +46,7 @@ export const projects = [
   },
   {
     title: 'packetcat',
-    href: 'https://github.com/manraj/packetcat',
+    href: 'https://github.com/Manraj-Singh18/packetcat',
     summary:
       'A TUI packet inspector for lab networks — live capture, protocol dissectors and BPF filtering without leaving the terminal.',
     tags: ['Rust', 'Networking'],
@@ -55,7 +55,7 @@ export const projects = [
   },
   {
     title: 'kvstore',
-    href: 'https://github.com/manraj/kvstore',
+    href: 'https://github.com/Manraj-Singh18/kvstore',
     summary:
       'An LSM-tree key-value store with WAL, memtable flushes and bloom filters. Written as a deep dive into how storage engines actually work.',
     tags: ['C++', 'Databases'],
@@ -63,7 +63,7 @@ export const projects = [
   },
   {
     title: 'grid-scheduler',
-    href: 'https://github.com/manraj/grid-scheduler',
+    href: 'https://github.com/Manraj-Singh18/grid-scheduler',
     summary:
       'A lab-cluster job scheduler with fair-share queuing and backfilling, scraped from real usage at the campus computing grid.',
     tags: ['Python', 'Infrastructure'],
@@ -71,7 +71,7 @@ export const projects = [
   },
   {
     title: 'dnsbench',
-    href: 'https://github.com/manraj/dnsbench',
+    href: 'https://github.com/Manraj-Singh18/dnsbench',
     summary:
       'A DNS resolution benchmarking harness that measures tail latency across resolvers, with per-record-type breakdowns and flamegraph output.',
     tags: ['Go', 'Networking'],
@@ -106,7 +106,7 @@ export const contributions = [
   },
   {
     title: 'raft-lite',
-    href: 'https://github.com/manraj/raft-lite',
+    href: 'https://github.com/Manraj-Singh18/raft-lite',
     description:
       'Educational Raft implementation maintained as a reference for fellow students studying distributed systems courses.',
     tags: ['Go', 'Consensus'],
@@ -114,7 +114,7 @@ export const contributions = [
   },
   {
     title: 'packetcat',
-    href: 'https://github.com/manraj/packetcat',
+    href: 'https://github.com/Manraj-Singh18/packetcat',
     description:
       'Ongoing work on protocol dissectors and offline capture analysis; accepts issues from the campus networking club.',
     tags: ['Rust', 'Networking'],
@@ -122,7 +122,7 @@ export const contributions = [
   },
   {
     title: 'kvstore',
-    href: 'https://github.com/manraj/kvstore',
+    href: 'https://github.com/Manraj-Singh18/kvstore',
     description:
       'Open storage-engine experiments — benchmark suites and write-amplification studies published alongside the code.',
     tags: ['C++', 'Storage'],

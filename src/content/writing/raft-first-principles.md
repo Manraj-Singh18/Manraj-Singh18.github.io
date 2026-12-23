@@ -6,7 +6,7 @@ tags: ['Raft', 'Go', 'Distributed Systems']
 category: 'Distributed Systems'
 ---
 
-Reading the Raft paper feels like understanding consensus. Implementing it feels like being wrong, repeatedly, until the tests pass. I wrote [raft-lite](https://github.com/manraj/raft-lite) — a small Go implementation with a pluggable transport — to close that gap, and it worked: I now understand the parts I previously skimmed.
+Reading the Raft paper feels like understanding consensus. Implementing it feels like being wrong, repeatedly, until the tests pass. I wrote [raft-lite](https://github.com/Manraj-Singh18/raft-lite) — a small Go implementation with a pluggable transport — to close that gap, and it worked: I now understand the parts I previously skimmed.
 
 ## Leader election is mostly about timers
 
