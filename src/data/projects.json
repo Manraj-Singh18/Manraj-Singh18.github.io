@@ -1,59 +1,29 @@
 {
   "projects": [
     {
-      "title": "quill",
-      "href": "https://github.com/Manraj-Singh18/quill",
-      "summary": "A tiny static site generator with content collections, used to power this very site. Focused on zero-config builds and sub-second incremental rebuilds.",
+      "title": "Custom-Security-Layer",
+      "href": "https://github.com/Manraj-Singh18/Custom-Security-Layer",
+      "summary": "This is a TLS-inspired secure channel over raw TCP sockets, written in C with OpenSSL for the primitives. It has a handshake, a record layer, and a simple client/server chat on top. It also has a small CA and certificates for identity checking",
+      "tags": [
+        "C",
+        "Networking",
+        "TCP",
+        "TLS"
+      ],
+      "status": "completed",
+      "featured": true
+    },
+    {
+      "title": "CSLv2",
+      "href": "https://github.com/Manraj-Singh18/CSLv2/tree/main/CSLv2",
+      "summary": "CSLv2 is a TLS 1.3 client written in Rust that demonstrates client-side key-exchange policy control for the transition to post-quantum cryptography.",
       "tags": [
         "Rust",
-        "CLI"
+        "Networking",
+        "Cryptography"
       ],
       "status": "ongoing",
       "featured": true
-    },
-    {
-      "title": "raft-lite",
-      "href": "https://github.com/Manraj-Singh18/raft-lite",
-      "summary": "An educational Raft consensus implementation with a pluggable transport, built to understand leader election, log replication and snapshotting from first principles.",
-      "tags": [
-        "Go",
-        "Distributed Systems"
-      ],
-      "status": "completed",
-      "featured": true
-    },
-    {
-      "title": "packetcat",
-      "href": "https://github.com/Manraj-Singh18/packetcat",
-      "summary": "A TUI packet inspector for lab networks — live capture, protocol dissectors and BPF filtering without leaving the terminal.",
-      "tags": [
-        "Rust",
-        "Networking"
-      ],
-      "status": "ongoing",
-      "featured": true
-    },
-    {
-      "title": "kvstore",
-      "href": "https://github.com/Manraj-Singh18/kvstore",
-      "summary": "An LSM-tree key-value store with WAL, memtable flushes and bloom filters. Written as a deep dive into how storage engines actually work.",
-      "tags": [
-        "C++",
-        "Databases"
-      ],
-      "status": "completed",
-      "featured": false
-    },
-    {
-      "title": "grid-scheduler",
-      "href": "https://github.com/Manraj-Singh18/grid-scheduler",
-      "summary": "A lab-cluster job scheduler with fair-share queuing and backfilling, scraped from real usage at the campus computing grid.",
-      "tags": [
-        "Python",
-        "Infrastructure"
-      ],
-      "status": "completed",
-      "featured": false
     }
   ]
 }
