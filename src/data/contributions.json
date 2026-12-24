@@ -1,1 +1,15 @@
-{}
+{
+  "contributions": [
+    {
+      "title": "IRIS - Infrastructure Tooling",
+      "href": "https://github.com/iris-nitk",
+      "description": "Contributions: Application Dockerization, CI/CD Pipeline Implementation, Service Upgrades, and Internal Systems Debugging.",
+      "tags": [
+        "Docker",
+        "Gitlabs",
+        "DevOps"
+      ],
+      "logo": "public/uploads/iris_logo.svg"
+    }
+  ]
+}
