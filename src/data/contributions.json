@@ -9,7 +9,7 @@
         "Gitlabs",
         "DevOps"
       ],
-      "logo": "public/uploads/iris_logo.svg"
+      "logo": "/uploads/iris_logo.svg"
     }
   ]
 }

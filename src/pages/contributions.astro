@@ -1,6 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { contributions } from '../data/site.js';
+
+const DEFAULT_IMAGE = '/uploads/default.svg';
+
+// CMS entries may store paths like "public/uploads/x.png"; normalize them
+// into site-absolute URLs ("/uploads/x.png") and fall back to the default
+// picture when no image is set.
+function cardImage(src) {
+  if (!src || typeof src !== 'string' || !src.trim()) return DEFAULT_IMAGE;
+  let p = src.trim();
+  p = p.replace(/^\.?\/?public/, '');
+  if (!p.startsWith('/')) p = '/' + p;
+  return p;
+}
 ---
 
 <BaseLayout title="Contributions — Manraj Singh" path="/contributions/">
@@ -23,12 +36,13 @@ import { contributions } from '../data/site.js';
             <article class="card contrib-block">
               <div class="card-top">
                 <img
-                  src={c.logo}
-                  alt={`${c.title} avatar`}
+                  src={cardImage(c.logo)}
+                  alt={`${c.title} image`}
                   class="card-logo"
-                  width="36"
-                  height="36"
+                  width="56"
+                  height="56"
                   loading="lazy"
+                  onerror={`this.onerror=null;this.src='${DEFAULT_IMAGE}';`}
                 />
                 <h3 class="card-title contrib-title">
                   <a href={c.href} target="_blank" rel="noopener">
@@ -72,6 +86,16 @@ import { contributions } from '../data/site.js';
   }
   .contrib-title {
     margin-bottom: 0;
+  }
+  /* Larger card image (overrides the small global .card-logo) */
+  .card-logo {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    padding: 0;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--bg-subtle);
   }
   .card-summary {
     flex-grow: 1;
