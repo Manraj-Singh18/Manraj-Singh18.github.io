@@ -1,14 +1,9 @@
 ---
 title: "Self-Hosting with Proxmox "
 description: >-
-  This article documents the process of building a homelab using an old laptop
-  running Proxmox VE. It explores the networking challenges of running virtual
-  machines over a Wi-Fi connection, explains why conventional Linux bridging
-  doesn't work in Wi-Fi station mode, and discusses how Proxy ARP, IP
-  forwarding, and DHCP relay were used to overcome these limitations. It
-  concludes with an overview of the resulting network architecture and how it
-  provides a foundation for future self-hosted services and networking
-  experiments.
+  Building a Proxmox homelab on old hardware, exploring the challenges of Wi-Fi
+  networking, and using Proxy ARP and DHCP relay to connect virtual machines to
+  an existing LAN.
 pubDate: 2026-12-24
 category: Systems
 tags:
@@ -59,13 +54,7 @@ The access point expects traffic from your associated station, not arbitrary sou
 
 ### 3. Why simply attaching `vmbr2` to `wlp1s0` doesn't work?
 
-```mermaid
-flowchart TD 
-vmbr2--> wlp1s0
-vmbr2-->VM1
-vmbr2-->VM2
-
-```
+![](/uploads/diagram.png)
 
 With Ethernet, this is perfectly reasonable.
 
