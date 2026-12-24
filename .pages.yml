@@ -193,6 +193,10 @@ content:
             type: boolean
             default: false
             description: Featured projects appear on the homepage.
+          - name: logo
+            label: Image
+            type: image
+            description: Card image picked from the media library (public/uploads). Leave empty to use the default picture.
 
   - name: contributions
     label: Contributions
@@ -225,6 +229,6 @@ content:
             type: string
             list: true
           - name: logo
-            label: Logo path
-            type: string
-            description: Path to a logo in public/, e.g. /logos/iris.svg.
+            label: Image
+            type: image
+            description: Card image picked from the media library (public/uploads). Leave empty to use the default picture.
