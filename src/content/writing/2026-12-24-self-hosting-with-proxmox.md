@@ -15,7 +15,7 @@ tags:
 ## Introduction: Why a homelab?
 
 As a computer science student, I learn by experimenting, getting hands-on experience. Setting up an infrastructure has led me to learn many new things, that no book, YouTube video, or article will ever teach. Setting it up on my own helped me understand how different pieces connect and gave me a perspective on how to debug actual systems.  
-Another reason I built a homelab for myself was to provide myself with a platform to experiment with stuff that I could not otherwise, being a As a macOS user gave me some constraints, to overcome it, I decided to build a homelab on my old laptop.
+Another reason I built a homelab for myself was to provide myself with a platform to experiment with stuff that I could not otherwise, being  a macOS user gave me some constraints, to overcome it, I decided to build a homelab on my old laptop.
 
 ## Hardware and constraints:
 
